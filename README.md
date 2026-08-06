@@ -1,30 +1,53 @@
-# Education Pals Build Pack
+# Support ticket bot that tags and routes issues
 
-- Course: `2ad65768-198c-5614-ba63-948602ecc629`
-- Chapter: `f08a37ef-1040-5bf3-b80c-7b920f5c9251`
-- Template: `baw_c002_ch05`
-- Compiled: 2026-08-06T00:46:52.838Z
-- Verification token: `01KZA8K3X6JF1WYYYA36TCGCWB`
-- Composition mode: `shipgen`
-- Workshop publication: `01KZA8JJX9BAMHPBKD2YEA6HGY`
-- Proof challenge: `cfe20a4002753962e011bcf546cb400b`
-- Artifact type: `baw.v3`
-- Repository: https://github.com/educationpals-builds/randeep-bhatia-support-ticket-bot-that-tags-and-routes
+## The problem
 
-## Variants
+Your ticket bot tags the wrong issue when a customer says "it broke again". The bot opens a new ticket instead of finding the old one.
 
-- `README.md` → `README.md`
-- `charter.md` → `charter.md`
-- `blueprints/scenario-auditor.md` → `blueprints/scenario-auditor.md`
-- `prompts/check-walk-pack.md` → `prompts/check-walk-pack.md`
-- `METHOD.md` → `METHOD.md`
-- `VERIFY.md` → `VERIFY.md`
-- `.ep/provenance.json` → `.ep/provenance.json.md`
-- `exports/sample-asks.md` → `exports/sample-asks.md`
+**What breaks when this stays broken:** Wrong person gets the ticket; the real bug waits another day.
 
-## Files
+---
 
-- `manifest.json` — verification manifest
-- `instructions.md` — paste tips per variant
+## Verdict: Hold
+
+Hold. Until Priya explicitly assigns one part of the routing path to own ticket-reference matching, this will keep defaulting to new-ticket-every-time. Re-test on all three pasted messages once ownership is assigned, before shipping to the live queue.
+
+---
+
+## Tripwire
+
+Watch engineer double-work reports — cases where two people are assigned the same underlying bug because of a missed reopen. If this hits 2+ per week, Priya escalates, since it directly reflects the unassigned matching gap.
+
+---
+
+## What "fixed" looks like
+
+When someone says "it", the bot finds the earlier ticket about that same thing.
+
+---
+
+## One-paste rebuild
+
+To run the full audit or apply this discipline to another failing setup:
+
+```
+See charter.md for the complete audit:
+- The specimen and standard
+- Three real failing messages from live support tickets
+- All five check ratings
+- The deciding check (unowned)
+- The call and tripwire with owner
+
+See METHOD.md for the five-check framework.
+See VERIFY.md to confirm the tool catches the deciding check.
+```
+
+---
+
+## How this works for a stranger
+
+A stranger describes their own failing ticket bot (or similar routing setup), pastes a few real messages where it misfires, and this auditor walks five checks conversationally. Each finding names the measurement that would confirm it. The result: a scored audit with a call, an owner on any condition, and an alarm with a number, a danger line, and a watcher.
+
+The builder's own audit — this support ticket bot — is the worked example, so a stranger gets the same discipline applied to their own failing setup.
 
 <!-- educationpals-build-verified -->
